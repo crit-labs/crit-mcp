@@ -30,9 +30,7 @@ one through an OpenAI-compatible API on localhost. Every engine crit builds is s
 and your workload, instead of running a general engine as it ships.
 
 The plugin is a thin package around [crit](https://github.com/crit-labs/crit): a skill with crit's engine-building
-workflow, which the agent follows through crit's command line. You can also add `crit mcp`, crit's MCP server, whose
-tools run the same commands (below). The server's code lives in crit's
-[mcp/](https://github.com/crit-labs/crit/tree/main/mcp) folder.
+workflow, which the agent follows through crit's command line.
 
 ## Install
 
@@ -42,9 +40,6 @@ tools run the same commands (below). The server's code lives in crit's
 2. Add the plugin:
    - **Claude Code:** `/plugin marketplace add crit-labs/crit-mcp`, then `/plugin install crit@crit-labs`
    - **Codex:** `codex plugin marketplace add crit-labs/crit-mcp`, then install `crit` from it
-3. Optional: add crit's MCP tools. In Claude Code: `claude mcp add crit -- crit mcp --without crit_run_cost`; in
-   Codex: `codex mcp add crit -- crit mcp --without crit_run_cost`. The skill works without them, through crit's
-   command line.
 
 ## Try it
 
@@ -55,27 +50,23 @@ tools run the same commands (below). The server's code lives in crit's
 
 ## What it runs and reaches
 
-The agent runs crit's commands on your machine, through its shell or, if you added it, through
-`crit mcp --without crit_run_cost`. crit's commands build and run native code
-(candidates' builds, `crit serve`, crit Eval's kernels and probes) and keep their records under the run root. crit
-mcp's read-only tools are marked so, and destructive ones (stopping a run or job, sealing or selecting a candidate,
-recovering a lease) are marked for confirmation.
+The agent runs crit's commands on your machine, through its shell. crit's commands build and run native code
+(candidates' builds, `crit serve`, crit Eval's kernels and probes) and keep their records under the run root.
 
 | Where | When |
 | --- | --- |
 | The local filesystem | Every command: run records, logs, checkpoints and the folders a call names |
-| `127.0.0.1` | `crit serve` and the tools that measure or ask a local crit serve |
-| huggingface.co | `crit_pull` downloads an engine's checkpoint or prebuilt artifact; `crit_eval_fetch`, and Eval runs when the data is missing, download crit Eval's reference package |
-| crit-hub.dev and the engine's git repository | `crit_pull` reads crit-hub's index and the engine's card, and fetches its source at the card's commit, which it builds and runs locally |
+| `127.0.0.1` | `crit serve` and the commands that measure or ask a local crit serve |
+| huggingface.co | `crit pull` downloads an engine's checkpoint or prebuilt artifact; crit Eval downloads its reference package when the data is missing |
+| crit-hub.dev and the engine's git repository | `crit pull` reads crit-hub's index and the engine's card, and fetches its source at the card's commit, which it builds and runs locally |
 
 ## Privacy
 
 crit collects no data and sends nothing to crit-labs: no telemetry, analytics or accounts. The downloads above
 send the requests any download does (your address and the file asked for) to those hosts, under their own privacy
-policies. Everything the commands write stays in folders on your machine, for as long as you keep it. The plugin
-leaves out `crit_run_cost`, the one MCP tool that reads an agent's transcript files, and the skill never runs
-`crit run ... cost`. The full terms are in
-[crit's MCP README](https://github.com/crit-labs/crit/blob/main/mcp/README.md#privacy).
+policies. Everything the commands write stays in folders on your machine, for as long as you keep it. The skill
+never runs `crit run ... cost`, the one command that reads an agent's transcript files. The full terms are in
+[crit's privacy section](https://github.com/crit-labs/crit/blob/main/mcp/README.md#privacy).
 
 ## Support
 

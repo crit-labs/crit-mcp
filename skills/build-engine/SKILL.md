@@ -7,8 +7,7 @@ description: Build, measure and serve a bespoke inference engine for an open LLM
 
 crit builds one engine for one model on one GPU: candidates that each try a strategy, measured with crit Eval,
 recorded through `crit run`, and served through `crit serve`, an OpenAI-compatible API on localhost. You drive it
-through crit's command line, or through crit's MCP tools (`crit_*`) when the `crit` MCP server is connected: they
-run the same commands.
+through crit's command line.
 
 ## Before you start
 
@@ -16,9 +15,8 @@ run the same commands.
   `crit --version`; if it is missing or older, say so and point the user to crit's install instructions,
   https://github.com/crit-labs/crit#quick-start.
 - **Read the workflow first.** The installed crit carries its own rules for the release it is: read the
-  `crit://AGENTS.md` resource when the crit MCP server is connected, or else the AGENTS.md it installed, in
-  `crit/library/guides/` under the Location that `python -m pip show crit` prints. A run's brief (`agent_request.md`)
-  names the same guides. Their rules win over this summary when they differ.
+  AGENTS.md it installed, in `crit/library/guides/` under the Location that `python -m pip show crit` prints. A
+  run's brief (`agent_request.md`) names the same guides. Their rules win over this summary when they differ.
 - **Name the folders.** Pass the crit project folder (`--project`, the folder of `settings.toml` and `runs/`) as an
   absolute path in the user's workspace on every `crit run` command, and keep every other path absolute too.
 - Each command's `--help` gives its arguments; `crit run --help` lists the run's steps.
