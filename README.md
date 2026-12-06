@@ -30,9 +30,9 @@ one through an OpenAI-compatible API on localhost. Every engine crit builds is s
 and your workload, instead of running a general engine as it ships.
 
 The plugin is a thin package around [crit](https://github.com/crit-labs/crit): a skill with crit's engine-building
-workflow, which the agent follows through crit's command line. In Codex it also starts `crit mcp`, crit's MCP server,
-whose tools run the same commands; in Claude Code you can add that server yourself (below). The server's code lives
-in crit's [mcp/](https://github.com/crit-labs/crit/tree/main/mcp) folder.
+workflow, which the agent follows through crit's command line. You can also add `crit mcp`, crit's MCP server, whose
+tools run the same commands (below). The server's code lives in crit's
+[mcp/](https://github.com/crit-labs/crit/tree/main/mcp) folder.
 
 ## Install
 
@@ -42,8 +42,8 @@ in crit's [mcp/](https://github.com/crit-labs/crit/tree/main/mcp) folder.
 2. Add the plugin:
    - **Claude Code:** `/plugin marketplace add crit-labs/crit-mcp`, then `/plugin install crit@crit-labs`
    - **Codex:** `codex plugin marketplace add crit-labs/crit-mcp`, then install `crit` from it
-3. Optional, in Claude Code: add crit's MCP tools with
-   `claude mcp add crit -- crit mcp --without crit_run_cost`. The skill works without them, through crit's
+3. Optional: add crit's MCP tools. In Claude Code: `claude mcp add crit -- crit mcp --without crit_run_cost`; in
+   Codex: `codex mcp add crit -- crit mcp --without crit_run_cost`. The skill works without them, through crit's
    command line.
 
 ## Try it
@@ -55,8 +55,8 @@ in crit's [mcp/](https://github.com/crit-labs/crit/tree/main/mcp) folder.
 
 ## What it runs and reaches
 
-The agent runs crit's commands on your machine: in Claude Code through its shell, in Codex through
-`crit mcp --without crit_run_cost`, which the plugin starts there. crit's commands build and run native code
+The agent runs crit's commands on your machine, through its shell or, if you added it, through
+`crit mcp --without crit_run_cost`. crit's commands build and run native code
 (candidates' builds, `crit serve`, crit Eval's kernels and probes) and keep their records under the run root. crit
 mcp's read-only tools are marked so, and destructive ones (stopping a run or job, sealing or selecting a candidate,
 recovering a lease) are marked for confirmation.
