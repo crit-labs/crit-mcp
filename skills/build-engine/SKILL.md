@@ -42,6 +42,8 @@ run the same commands.
 ## Rules that always hold
 
 - Never fit the engine to Eval's suite, and never invent a measurement: label anything unmeasured.
+- Decode speed is sampled decode, measured by crit (Eval's sampled suite, `crit run ... measure`). Greedy decode is
+  only for correctness comparisons and is never reported as a speed, not even from your own bench script.
 - Never run `crit run ... cost`: it reads the agent's transcript files.
 - Ask before destructive steps: stopping a run, sealing or selecting a candidate, killing a running build or Eval.
 - Give the user the served candidate's `crit serve` command and the endpoint, `http://127.0.0.1:8000/v1`.
