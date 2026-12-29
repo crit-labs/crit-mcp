@@ -50,10 +50,11 @@ skill builds a custom engine, with your current one as the baseline to beat.
 ## Install
 
 1. To build engines, install crit 0.36.0 or later with its `reference` extra where they run, as
-   [crit's setup](https://github.com/crit-labs/crit/blob/main/docs/BUILDING_ENGINES.md#setup) describes. It needs an
-   NVIDIA GPU, PyTorch, the CUDA toolkit, CMake, a C++20 compiler and Python 3.11+. On Windows, crit runs natively (with
-   Visual Studio's C++ Build Tools for the kernels and the `triton-windows` package for Triton) or in WSL2; where you
-   choose WSL2, run your agent inside WSL too. The technique library works without this step.
+   [crit's setup](https://github.com/crit-labs/crit/blob/main/docs/BUILDING_ENGINES.md#setup) describes. You do this step
+   yourself: the plugin installs nothing. crit needs an NVIDIA GPU, PyTorch, the CUDA toolkit, CMake, a C++20 compiler
+   and Python 3.11+. On Windows, crit runs natively (with Visual Studio's C++ Build Tools for the kernels and the
+   `triton-windows` package for Triton) or in WSL2; where you choose WSL2, run your agent inside WSL too. The technique
+   library works without this step.
 2. Add the plugin:
    - **Claude Code:** `/plugin marketplace add crit-labs/crit-mcp`, then `/plugin install crit@crit-labs`
    - **Codex:** `codex plugin marketplace add crit-labs/crit-mcp`, then install `crit` from it
@@ -78,7 +79,7 @@ kernels and probes) and keep their records under the run root.
 | The local filesystem | Every command: run records, logs, checkpoints and the folders a call names |
 | `127.0.0.1` | `crit serve` and the commands that measure or ask a local crit serve |
 | huggingface.co | `crit fit` reads a checkpoint's config and headers; `crit pull` downloads an engine's checkpoint or prebuilt artifact; crit Eval downloads its reference package when the data is missing |
-| github.com | `crit core build` fetches Core's source at the installed release, where crit was installed as a package |
+| github.com | Only during crit's setup, which you run yourself: it fetches the source of Core's runtime at the installed release and compiles it |
 | crit-hub.dev and the engine's git repository | `crit pull` reads crit-hub's index and the engine's card, and fetches its source at the card's commit, which it builds and runs locally |
 
 ## Privacy

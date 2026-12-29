@@ -126,16 +126,15 @@ Every kernel is source: CUDA files (`.cu`, `.cuh`), Triton files (`.py`), or bot
   generated headers: `crit_tuning.h` holds the tile sizes and similar settings, `crit_formats.h` says which weight
   formats to compile, and `registration.h` registers the operations with PyTorch.
 
-The simplest way to get the generated files is to let a checkout of the repository build the kernel once, on a machine
-with the target GPU, PyTorch and the CUDA toolkit's `nvcc`. Put the checkout's `kernels`, `cli` and
-`inference/core/python` folders on `PYTHONPATH`, then:
+The simplest way to get the generated files is to build the kernel once with crit 0.36.0 or later, where the user has it
+installed, on a machine with the target GPU, PyTorch and the CUDA toolkit's `nvcc`:
 
-```python
-from crit_kernels.build import build
-folder, package, _ = build("mma-rows")   # archs=["120a"] compiles for that architecture, on a machine without a GPU
+```sh
+crit kernels build mma-rows      # --arch 120a compiles for that architecture, on a machine without the GPU
 ```
 
-`folder` then holds the package with its compiled library, the settings that it was built with (`tuning.json`), and the
+It builds from the sources in the installed package, downloads nothing, and prints the `folder` it built. That folder
+holds the package with its compiled library, the settings that it was built with (`tuning.json`), and the
 generated headers in `include/`. Compile the sources in your own build with that folder, the shared headers and the
 kernel's folder on the include path. The environment variable `CRIT_KERNEL_CACHE` names the folder that builds go to.
 

@@ -25,16 +25,13 @@ could add and what it costs, hours of agent work and GPU time, and let the user 
 ## Before you start
 
 - crit 0.36.0 or later must be installed where the engines run, with an NVIDIA GPU, PyTorch for that GPU, the
-  CUDA toolkit, CMake and a C++20 compiler. Check with `crit --version`; if it is missing or older, say so and point the
-  user to crit's setup, https://github.com/crit-labs/crit/blob/main/docs/BUILDING_ENGINES.md#setup. crit does not bring
-  PyTorch itself, and it needs its `reference` extra (`crit[reference]`, which brings transformers): without it Eval
-  can't score quality, so no candidate can qualify.
-- **Install nothing on your own.** What is missing (crit, PyTorch, a compiler), the user installs, unless they ask you to.
-- Core's runtime is built once per machine and again after an update: `crit core build`. For a crit installed as a
-  package, it downloads the source of the same release from crit's repository on GitHub and compiles it into crit's cache
-  folder. Say so and ask before you run it. Build it only once PyTorch is installed and sees the GPU. Earlier, the build
-  ends without an error but leaves the CUDA parts out and says so only in its log. `crit core where` says whether the
-  runtime is there.
+  CUDA toolkit, CMake and a C++20 compiler. Check with `crit --version`, and with `crit core where`, which says whether
+  Core's runtime is there. crit also needs its `reference` extra, which brings transformers: without it Eval can't score
+  quality, so no candidate can qualify.
+- **Setting crit up is the user's step.** If crit, its `reference` extra, PyTorch, a compiler or Core's runtime is
+  missing or too old, name what is missing, point the user to crit's setup page,
+  https://github.com/crit-labs/crit/blob/main/docs/BUILDING_ENGINES.md#setup, and wait until they have done it. The
+  installed guides give set-up commands as well: those too are for the user.
 - **The platform is the user's choice.** crit runs on Linux, on native Windows and in WSL2; never require WSL.
   On Windows, offer both and default to where crit is already installed. Native Windows builds kernels
   from a shell with the MSVC developer environment (Visual Studio's C++ Build Tools) and takes Triton from the
