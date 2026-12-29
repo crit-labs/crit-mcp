@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crit",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Own your inference engine. Your agent builds a custom, bespoke LLM inference engine for your model, on your own NVIDIA GPU, and you decide how much quality it may trade for speed. Or optimize an existing inference engine whose code you control, with a library of 41 techniques and CUDA kernels for inference engines: quantization, speculative decoding, KV cache, MoE offloading, attention and sampling. Improve LLM inference performance, run it locally, and compare tokens per second, latency and throughput with llama.cpp.",
   "author": {
     "name": "crit-labs",
