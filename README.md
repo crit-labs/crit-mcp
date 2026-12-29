@@ -5,7 +5,7 @@
   crit-mcp
 </h1>
 
-### crit as a plugin for Claude Code and Codex.
+### Own your inference engine.
 
 <p align="center">
   <a href="https://github.com/crit-labs/crit-mcp#install"><img src="https://raw.githubusercontent.com/crit-labs/.github/main/brand/button-docs.svg" alt="Docs" height="34" /></a>
@@ -23,20 +23,37 @@
 <br>
 <br>
 
-Make an open LLM run faster on your own GPU. With this plugin, your coding agent builds a bespoke inference engine
-for one model on one NVIDIA GPU: it profiles the hardware, tunes CUDA kernels, tries quantization, speculative
-decoding and KV-cache techniques, measures every candidate's speed and quality with crit Eval, and serves the best
-one through an OpenAI-compatible API on localhost. Every engine crit builds is specialized to your model, your GPU
-and your workload, instead of running a general engine as it ships.
+**[`crit`](https://github.com/crit-labs/crit) is an agentic toolkit for building an inference engine for your model, on
+your GPU.** This is its plugin for Claude Code and Codex.
 
-The plugin is a thin package around [crit](https://github.com/crit-labs/crit): a skill with crit's engine-building
-workflow, which the agent follows through crit's command line.
+- **You decide what good enough means.** Set how far it may drift from the checkpoint you picked. A build that goes
+  further doesn't qualify. [How quality works](https://github.com/crit-labs/crit#quality).
+- **You decide what changes.** Its parts are pinned, so it stays as it is until you change it.
+- **You keep improving it.** Have your agent tune it, fix it or add your next model.
+
+What it reaches, and what it costs: [case studies](https://github.com/crit-labs/crit#case-studies).
+
+## Two skills
+
+- **Build a custom engine** (`build-engine`). For your model on your NVIDIA GPU, the agent profiles the hardware, tunes
+  CUDA kernels, tries quantization, speculative decoding and KV-cache techniques, measures every candidate's speed and
+  quality with crit Eval, and serves the best one through an OpenAI-compatible API on localhost. It needs crit
+  installed.
+- **Improve an engine you already have** (`inference-techniques`). A library of 41 inference techniques and CUDA
+  kernels, found by symptom: the model does not fit, decode is slow, the first token takes long. Each page says when a
+  technique helps, when it does not, how to port it and what was measured. It is for engines whose code you control, and
+  the pages need no crit installation.
+
+If you run a general engine such as llama.cpp as it ships, try its own settings first. If that is not enough, the first
+skill builds a custom engine, with your current one as the baseline to beat.
 
 ## Install
 
-1. Install crit 0.17.2 or later where your engines run (an NVIDIA GPU with a CUDA toolkit, Python 3.11+), as
-   [crit's quick start](https://github.com/crit-labs/crit#quick-start) describes. On Windows with engines in WSL,
-   run your agent inside WSL.
+1. To build engines, install crit 0.36.0 or later with its `reference` extra where they run, as
+   [crit's setup](https://github.com/crit-labs/crit/blob/main/docs/BUILDING_ENGINES.md#setup) describes. It needs an
+   NVIDIA GPU, PyTorch, the CUDA toolkit, CMake, a C++20 compiler and Python 3.11+. On Windows, crit runs natively (with
+   Visual Studio's C++ Build Tools for the kernels and the `triton-windows` package for Triton) or in WSL2; where you
+   choose WSL2, run your agent inside WSL too. The technique library works without this step.
 2. Add the plugin:
    - **Claude Code:** `/plugin marketplace add crit-labs/crit-mcp`, then `/plugin install crit@crit-labs`
    - **Codex:** `codex plugin marketplace add crit-labs/crit-mcp`, then install `crit` from it
@@ -44,20 +61,24 @@ workflow, which the agent follows through crit's command line.
 ## Try it
 
 - "Build me a fast engine for Qwen3.8-27B on this GPU, and serve the best candidate."
-- "Find the inference techniques for a hybrid model's KV cache and show me how candidates use them."
+- "Build an engine for Qwen3.8-27B with quality mode preserve and exactness strict."
+- "Prompt processing in my own inference engine is slow. Find the technique that fixes it and port it."
+- "My mixture-of-experts model does not fit in 24 GB. What can my engine do about it?"
 - "Install the crit-hub engine OWNER/NAME, serve it, and check that it is healthy."
-- "Run Eval on candidate-0003 and tell me which gates it fails and why."
+- "Put the engines you built for my two models into one, so that both are served from the same address."
 
 ## What it runs and reaches
 
-The agent runs crit's commands on your machine, through its shell. crit's commands build and run native code
-(candidates' builds, `crit serve`, crit Eval's kernels and probes) and keep their records under the run root.
+The technique library is text: reading it runs nothing. To build and measure, the agent runs crit's commands on your
+machine, through its shell. crit's commands build and run native code (candidates' builds, `crit serve`, crit Eval's
+kernels and probes) and keep their records under the run root.
 
 | Where | When |
 | --- | --- |
 | The local filesystem | Every command: run records, logs, checkpoints and the folders a call names |
 | `127.0.0.1` | `crit serve` and the commands that measure or ask a local crit serve |
-| huggingface.co | `crit pull` downloads an engine's checkpoint or prebuilt artifact; crit Eval downloads its reference package when the data is missing |
+| huggingface.co | `crit fit` reads a checkpoint's config and headers; `crit pull` downloads an engine's checkpoint or prebuilt artifact; crit Eval downloads its reference package when the data is missing |
+| github.com | `crit core build` fetches Core's source at the installed release, where crit was installed as a package |
 | crit-hub.dev and the engine's git repository | `crit pull` reads crit-hub's index and the engine's card, and fetches its source at the card's commit, which it builds and runs locally |
 
 ## Privacy

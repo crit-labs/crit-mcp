@@ -1,6 +1,6 @@
 {
   "name": "crit-labs",
-  "description": "crit-labs' plugins: crit, which builds a faster LLM inference engine for your own GPU.",
+  "description": "crit-labs' plugins: crit, which builds a custom LLM inference engine for your model and GPU, or helps speed up the one you have.",
   "owner": {
     "name": "crit-labs",
     "url": "https://github.com/crit-labs"

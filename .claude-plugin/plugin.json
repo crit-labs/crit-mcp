@@ -1,8 +1,8 @@
 {
   "name": "crit",
-  "displayName": "crit: build a faster LLM inference engine for your GPU",
-  "description": "Have the agent build, benchmark and serve a bespoke LLM inference engine tuned to your own NVIDIA GPU: CUDA kernels, quantization, speculative decoding and KV-cache techniques, checked for quality with crit Eval and served through an OpenAI-compatible API.",
-  "version": "0.1.7",
+  "displayName": "crit: build or optimize a custom LLM inference engine",
+  "description": "Own your inference engine. Your agent builds a custom, bespoke LLM inference engine for your model, on your own NVIDIA GPU, and you decide how much quality it may trade for speed. Or optimize an existing inference engine whose code you control, with a library of 41 techniques and CUDA kernels for inference engines: quantization, speculative decoding, KV cache, MoE offloading, attention and sampling. Improve LLM inference performance, run it locally, and compare tokens per second, latency and throughput with llama.cpp.",
+  "version": "0.1.8",
   "author": {
     "name": "crit-labs",
     "url": "https://github.com/crit-labs"
@@ -14,14 +14,20 @@
     "llm",
     "inference",
     "inference-engine",
+    "custom-inference-engine",
+    "performance",
+    "optimization",
     "gpu",
     "cuda",
     "kernels",
     "speculative-decoding",
     "quantization",
     "kv-cache",
+    "moe-offloading",
+    "tokens-per-second",
+    "latency",
+    "throughput",
     "benchmark",
-    "evaluation",
     "openai-compatible",
     "local-llm",
     "self-hosted"
